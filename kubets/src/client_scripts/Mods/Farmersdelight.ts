@@ -16,6 +16,7 @@ export const setJeiFarmersdelight = (event: $HideJEIEventJS<any>) => {
 	event.hide("farmersdelight:onion_crate");
 	event.hide("farmersdelight:rice_bag");
 	event.hide("farmersdelight:rice_bale");
+	event.hide("survivorsdelight:skillet/farmer");
 
 	const allWoods = [
 		"oak",

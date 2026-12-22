@@ -98,4 +98,88 @@ export function setRecipesCreateRailways(event: $RecipesEventJS) {
 		});
 		newTrackNarrow(wood);
 	});
+
+	[
+		"",
+		"brown",
+		"maroon",
+		"red",
+		"vermilion",
+		"orange",
+		"granite",
+		"dripstone",
+		"ochrum",
+		"yellow",
+		"chartreuse",
+		"olive_green",
+		"lime",
+		"green",
+		"pine_green",
+		"cyan",
+		"sea_green",
+		"turquoise",
+		"light_blue",
+		"blue",
+		"royal_blue",
+		"purple",
+		"magenta",
+		"pink",
+		"white",
+		"diorite",
+		"limestone",
+		"light_gray",
+		"tuff",
+		"gray",
+		"scorchia",
+		"black",
+	].forEach((color) => {
+		["", "brass", "copper", "iron"].forEach((metal) => {
+			var completeColor = color == "" ? "" : `${color}_`;
+			var completeMetal = metal == "" ? "" : `${metal}_wrapped_`;
+			event.remove({
+				id: `railways:mechanical_crafting/${completeColor}${completeMetal}locometal_boiler`,
+			});
+
+			event
+				.custom({
+					type: "create:mechanical_crafting",
+					acceptMirrored: false,
+					key: {
+						X: {
+							tag: "tfc:buckets",
+						},
+						B: {
+							item: `railways:${completeColor}${metal == "" ? "slashed_" : completeMetal}locometal`,
+						},
+						R: {
+							item: "minecraft:blaze_rod",
+						},
+					},
+					pattern: ["  B  ", " BXB ", "BRRRB", " BRB ", "  B  "],
+					result: {
+						count: 4,
+						item: `railways:${completeColor}${completeMetal}locometal_boiler`,
+					},
+				})
+				.id(`setsu:railways/${completeColor}${completeMetal}locometal_boiler`);
+
+			// event.recipes.create
+			// 	.mechanical_crafting(
+			// 		`railways:${completeColor}${completeMetal}locometal_boiler`,
+			// 		[
+			// 			"  B  ",
+			// 			" BXB ",
+			// 			"BRRRB",
+			// 			" BRB ",
+			// 			"  B  "
+			// 		],
+			// 		{
+			// 			B: `railways:${completeColor}${metal == "" ? "slashed" : completeMetal}_locometal`,
+			// 			X: "#tfc:buckets",
+			// 			R: "minecraft:blaze_rod",
+			// 		},
+			// 	)
+			// 	.id(`setsu:railways/${completeColor}${completeMetal}locometal_boiler`);
+		});
+	});
 }

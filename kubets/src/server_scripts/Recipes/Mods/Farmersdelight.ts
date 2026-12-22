@@ -31,4 +31,20 @@ export function setRecipesFarmersDelight(event: $RecipesEventJS) {
 		])
 		.tier(5)
 		.id("setsu:farmersdelight/netherite_knife");
+
+	// event
+	// 	.shaped("farmersdelight:skillet", ["GS ", "LRX"], {
+	// 		G: "tfc:glue",
+	// 		L: "tfc_items:leather_strip",
+	// 		R: "firmalife:metal/rod/stainless_steel",
+	// 		X: "firmalife:metal/double_sheet/stainless_steel",
+	// 		S: "tfc_items:stainless_steel_stamen",
+	// 	})
+	// 	.id("setsu:farmersdelight/skillet");
+
+	event.replaceOutput(
+		{ id: "survivorsdelight:crafting/skillet/farmer" },
+		"survivorsdelight:skillet/farmer",
+		"farmersdelight:skillet",
+	);
 }

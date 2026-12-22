@@ -2,6 +2,7 @@
 
 import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
+import { idfyItem } from "../_helperFunctions";
 
 function setClocheRecipes(event: $RecipesEventJS) {
 	event.remove({ mod: "tfc_ie_addon", type: "immersiveengineering:cloche" });
@@ -285,9 +286,13 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 				energy: 2600,
 			})
 			.id(
-				`setsu:immersiveengineering/metalpress/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
+				`setsu:immersiveengineering/metalpress/${idfyItem(ingredient)}/to/${idfyItem(output)}`,
 			);
 	};
+
+	const inputFromString = (input: string) =>
+		input[0] == "#" ? { tag: input.slice(1) } : { item: input };
+
 	const addArcFurnace = (
 		output: Special.Item | OmniString,
 		count: number,
@@ -307,21 +312,15 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 					},
 				],
 				input: {
-					base_ingredient: {
-						item: ingredient,
-					},
+					base_ingredient: inputFromString(ingredient),
 					count: ingredientCount,
 				},
-				additives: [
-					{
-						item: additive,
-					},
-				],
+				additives: [inputFromString(additive)],
 				energy: 50000,
 				time: 100,
 			})
 			.id(
-				`setsu:immersiveengineering/arcfurnace/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
+				`setsu:immersiveengineering/arcfurnace/${idfyItem(ingredient)}/to/${idfyItem(output)}`,
 			);
 	};
 	const addArcFurnaceNoAds = (
@@ -352,10 +351,10 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 				time: 100,
 			})
 			.id(
-				`setsu:immersiveengineering/arcfurnace/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
+				`setsu:immersiveengineering/arcfurnace/${idfyItem(ingredient)}/to/${idfyItem(output)}`,
 			);
 	};
-	const addMineralCrusher = (output, ingredient) => {
+	const addMineralCrusher = (output: string, ingredient: string) => {
 		event
 			.custom({
 				type: "immersiveengineering:crusher",
@@ -382,7 +381,7 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 				energy: 1600,
 			})
 			.id(
-				`setsu:immersiveengineering/crusher/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
+				`setsu:immersiveengineering/crusher/${idfyItem(ingredient)}/to/${idfyItem(output)}`,
 			);
 	};
 
@@ -392,13 +391,6 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 		`tfc:metal/ingot/red_steel`,
 		1,
 		`tfc:metal/ingot/blue_steel`,
-	);
-	addArcFurnace(
-		"rosia:purple_steel_double_ingot",
-		1,
-		"rosia:purple_steel_ingot",
-		1,
-		"rosia:purple_steel_ingot",
 	);
 
 	addArcFurnace(
@@ -418,7 +410,28 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 		);
 	});
 
-	const sheetAndDoubleIngotMetals = [
+	function doSheetAndDoubleIngotMetals(
+		metal: string,
+		ingot: string,
+		doubleIngot: string,
+		sheet: string,
+		doubleSheet: string,
+	) {
+		event.remove({ id: `tfc_ie_addon:metalpress/sheet_${metal}` });
+		event.remove({ id: `tfc_metal_items:seq_pressing/ingots/${metal}` });
+		event.remove({
+			id: `tfc_metal_items:seq_pressing/double_ingots/${metal}`,
+		});
+		event.remove({ id: `tfc_metal_items:seq_pressing/sheets/${metal}` });
+		event.remove({
+			id: `tfc_metal_items:seq_pressing/double_sheets/${metal}`,
+		});
+
+		addArcFurnace(doubleIngot, 1, ingot, 1, ingot);
+		addArcFurnace(doubleSheet, 1, sheet, 1, sheet);
+	}
+
+	[
 		"copper",
 		"silver",
 		"sterling_silver",
@@ -432,77 +445,47 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 		"cast_iron",
 		"zinc",
 		"tin",
+		"brass",
 		"rose_gold",
 		"bronze",
 		"bismuth",
 		"bismuth_bronze",
 		"black_bronze",
-		"electrum",
-	];
-	for (const sheetMetal of sheetAndDoubleIngotMetals) {
-		event.remove({ id: `tfc_ie_addon:metalpress/sheet_${sheetMetal}` });
-		event.remove({ id: `tfc_metal_items:seq_pressing/ingots/${sheetMetal}` });
-		event.remove({
-			id: `tfc_metal_items:seq_pressing/double_ingots/${sheetMetal}`,
-		});
-		event.remove({ id: `tfc_metal_items:seq_pressing/sheets/${sheetMetal}` });
-		event.remove({
-			id: `tfc_metal_items:seq_pressing/double_sheets/${sheetMetal}`,
-		});
-		addArcFurnace(
-			`tfc:metal/double_ingot/${sheetMetal}`,
-			1,
-			`tfc:metal/ingot/${sheetMetal}`,
-			1,
-			`tfc:metal/ingot/${sheetMetal}`,
-		);
-		addArcFurnace(
-			`tfc:metal/double_sheet/${sheetMetal}`,
-			1,
-			`tfc:metal/sheet/${sheetMetal}`,
-			1,
-			`tfc:metal/sheet/${sheetMetal}`,
-		);
-	}
-	event.remove({ id: `tfc_ie_addon:metalpress/sheet_chromium` });
-	event.remove({ id: `tfc_metal_items:seq_pressing/double_ingots/chromium` });
-	event.remove({ id: `tfc_metal_items:seq_pressing/sheets/chromium` });
-	event.remove({ id: `tfc_metal_items:seq_pressing/double_sheets/chromium` });
-	addArcFurnace(
-		`firmalife:metal/double_ingot/chromium`,
-		1,
-		`firmalife:metal/ingot/chromium`,
-		1,
-		`firmalife:metal/ingot/chromium`,
+	].forEach((metal) =>
+		doSheetAndDoubleIngotMetals(
+			metal,
+			`tfc:metal/ingot/${metal}`,
+			`tfc:metal/double_ingot/${metal}`,
+			`tfc:metal/sheet/${metal}`,
+			`tfc:metal/double_sheet/${metal}`,
+		),
 	);
-	addArcFurnace(
-		`firmalife:metal/double_sheet/chromium`,
-		1,
-		`firmalife:metal/sheet/chromium`,
-		1,
-		`firmalife:metal/sheet/chromium`,
+	["electrum", "constantan", "aluminum", "lead", "uranium"].forEach((metal) =>
+		doSheetAndDoubleIngotMetals(
+			metal,
+			`#forge:ingots/${metal}`,
+			`tfc_ie_addon:metal/double_ingot/${metal}`,
+			`tfc_ie_addon:metal/sheet/${metal}`,
+			`tfc_items:${metal}_double_sheet`,
+		),
 	);
-	event.remove({ id: `tfc_ie_addon:metalpress/sheet_stainless_steel` });
-	event.remove({
-		id: `tfc_metal_items:seq_pressing/double_ingots/stainless_steel`,
-	});
-	event.remove({ id: `tfc_metal_items:seq_pressing/sheets/stainless_steel` });
-	event.remove({
-		id: `tfc_metal_items:seq_pressing/double_sheets/stainless_steel`,
-	});
-	addArcFurnace(
-		`firmalife:metal/double_ingot/stainless_steel`,
-		1,
-		`firmalife:metal/ingot/stainless_steel`,
-		1,
-		`firmalife:metal/ingot/stainless_steel`,
+	["chromium", "stainless_steel"].forEach((metal) =>
+		doSheetAndDoubleIngotMetals(
+			metal,
+			`#forge:ingots/${metal}`,
+			`firmalife:metal/double_ingot/${metal}`,
+			`firmalife:metal/sheet/${metal}`,
+			`firmalife:metal/double_sheet/${metal}`,
+		),
 	);
-	addArcFurnace(
-		`firmalife:metal/double_sheet/stainless_steel`,
-		1,
-		`firmalife:metal/sheet/stainless_steel`,
-		1,
-		`firmalife:metal/sheet/stainless_steel`,
+	["purple_steel", "invar"].forEach((metal) =>
+		doSheetAndDoubleIngotMetals(
+			metal,
+			`rosia:${metal}_ingot`,
+			`rosia:${metal}_double_ingot`,
+			`rosia:${metal}_sheet`,
+			`rosia:${metal}_double_sheet`,
+		),
 	);
 
 	ItemCol.tfcStoneTypes.forEach((stone) => {

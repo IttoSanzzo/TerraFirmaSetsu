@@ -1,13 +1,17 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
+export function setRecipesOreWashing(event: any) {
+	[["tfc_ie_addon:arc_furnace/", "chromite"]].forEach(([core, metal]) => {
+		["small", "poor", "normal", "rich"].forEach((size) =>
+			event.remove({ id: `${core}${size}_${metal}` }),
+		);
+	});
 
-export function setRecipesOreWashing(event: $RecipesEventJS) {
 	function newOreWashHeating(
 		metal: string,
 		chunk: string,
 		heat: number,
-		fluid?: Special.Fluid | OmniString
+		fluid?: Special.Fluid | OmniString,
 	) {
 		if (fluid == undefined) fluid = `tfc:metal/${metal}`;
 		event
@@ -32,9 +36,9 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 	newOreWashHeating("copper", "copper", 1080);
 	newOreWashHeating("nickel", "garnierite", 1453);
 	newOreWashHeating("gold", "gold", 1060);
-	newOreWashHeating("wrought_iron", "hematite", 1535);
-	newOreWashHeating("wrought_iron", "limonite", 1535);
-	newOreWashHeating("wrought_iron", "magnetite", 1535);
+	newOreWashHeating("cast_iron", "hematite", 1535);
+	newOreWashHeating("cast_iron", "limonite", 1535);
+	newOreWashHeating("cast_iron", "magnetite", 1535);
 	newOreWashHeating("copper", "malachite", 1080);
 	newOreWashHeating("silver", "silver", 961);
 	newOreWashHeating("zinc", "sphalerite", 420);
@@ -94,7 +98,7 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 	newArcBriquet("silver", "silver");
 	newArcBriquet("zinc", "sphalerite");
 	newArcBriquet("copper", "tetrahedrite");
-	newArcBriquet("chromium", "chromium", "firmalife:metal/");
+	newArcBriquet("chromium", "chromium", "firmalife:metal/ingot/");
 	newArcBriquet("aluminum", "bauxite", "immersiveengineering:ingot_");
 	newArcBriquet("lead", "galena", "immersiveengineering:ingot_");
 	newArcBriquet("uranium", "uraninite", "immersiveengineering:ingot_");
@@ -105,7 +109,7 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 		raw: string,
 		rocky: string,
 		loot: number,
-		type: string
+		type: string,
 	) {
 		event
 			.custom({
@@ -142,7 +146,7 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 		raw: string,
 		rocky: string,
 		loot: number,
-		type: string
+		type: string,
 	) {
 		event
 			.custom({
@@ -186,7 +190,7 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 		raw: string,
 		rocky: string,
 		loot: number,
-		type: string
+		type: string,
 	) {
 		event
 			.custom({
@@ -241,18 +245,18 @@ export function setRecipesOreWashing(event: $RecipesEventJS) {
 	newWashAllMechaBlock(
 		"immersiveengineering:raw_block_",
 		"uranium",
-		"uraninite"
+		"uraninite",
 	);
 	newWashAllMechaBlock(
 		"immersiveengineering:raw_block_",
 		"nickel",
-		"garnierite"
+		"garnierite",
 	);
 	newWashAllMechaBlock("immersiveengineering:raw_block_", "silver", "silver");
 	newWashAllMechaBlock("immersiveengineering:raw_block_", "lead", "galena");
 	newWashAllMechaBlock(
 		"immersiveengineering:raw_block_",
 		"aluminum",
-		"bauxite"
+		"bauxite",
 	);
 }

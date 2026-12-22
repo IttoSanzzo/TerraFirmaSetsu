@@ -4,28 +4,75 @@ import { TagEventProbe } from "packages/moe/wolfgirl/probejs/generated/TagEventP
 import { ItemCol } from "../HelpCollections/ItemCollections";
 
 export function setBlockTags(
-	event: TagEventProbe<Special.BlockTag, Special.Block>
+	event: TagEventProbe<Special.BlockTag, Special.Block>,
 ) {
 	console.log("Setsu Tag Block Start!");
 
+	event.add("copycats:copycat", [
+		"create:copycat_step",
+		"create:copycat_panel",
+		"railways:copycat_headstock",
+		"railways:copycat_headstock_buffer",
+		"railways:copycat_headstock_link_and_pin",
+		"railways:copycat_headstock_link_and_pin_linkless",
+		"railways:copycat_headstock_knuckle_coupler",
+		"railways:copycat_headstock_split_knuckle_coupler",
+		"railways:copycat_headstock_screwlink_coupler",
+		"copycats:copycat_block",
+		"copycats:copycat_slab",
+		"copycats:copycat_stais",
+		"copycats:copycat_vertical_stais",
+		"copycats:copycat_fence",
+		"copycats:copycat_wall",
+		"copycats:copycat_vertical_step",
+		"copycats:copycat_beam",
+		"copycats:copycat_slice",
+		"copycats:copycat_vertical_slice",
+		"copycats:copycat_corner_slice",
+		"copycats:copycat_ghost_block",
+		"copycats:copycat_layer",
+		"copycats:copycat_half_panel",
+		"copycats:copycat_pane",
+		"copycats:copycat_flat_pane",
+		"copycats:copycat_byte",
+		"copycats:copycat_byte_panel",
+		"copycats:copycat_board",
+		"copycats:copycat_catwalk",
+		"copycats:copycat_box",
+		"copycats:copycat_half_layer",
+		"copycats:copycat_vertical_half_layer",
+		"copycats:copycat_stacked_half_layer",
+		"copycats:copycat_slope",
+		"copycats:copycat_vertical_slope",
+		"copycats:copycat_slope_layer",
+		"copycats:copycat_door",
+		"copycats:copycat_iron_door",
+		"copycats:copycat_sliding_door",
+		"copycats:copycat_folding_door",
+		"copycats:copycat_trapdoor",
+		"copycats:copycat_iron_trapdoor",
+		"copycats:copycat_fence_gate",
+		"copycats:copycat_wooden_button",
+		"copycats:copycat_stone_button",
+		"copycats:copycat_wooden_pressure_plate",
+		"copycats:copycat_stone_pressure_plate",
+		"copycats:copycat_light_weighted_pressure_plate",
+		"copycats:copycat_heavy_weighted_pressure_plate",
+		"copycats:copycat_ladder",
+		"copycats:copycat_fluid_pipe",
+		"copycats:copycat_shaft",
+		"copycats:copycat_cogwheel",
+		"copycats:copycat_large_cogwheel",
+	]);
+
 	ItemCol.tfcDirtTypes.forEach((type) => {
-		event.add("minecraft:dirt", [
-			`tfc:grass/${type}`,
-			`tfc:dirt/${type}`,
-			`tfc:mud/${type}`,
-		]);
-		event.add("botania:terraformable", [
-			`tfc:grass/${type}`,
-			`tfc:dirt/${type}`,
-			`tfc:mud/${type}`,
-		]);
-		event.add("mna:construct_plantable_grass", [
-			`tfc:grass/${type}`,
-			`tfc:dirt/${type}`,
-			`tfc:mud/${type}`,
-		]);
-		event.add("forge:sand", "accommodation_:acacia_lantern");
+		["tfc:grass/", "tfc:dirt/", "tfc:mud/"].forEach((block) => {
+			event.add("minecraft:dirt", `${block}${type}`);
+			event.add("botania:terraformable", `${block}${type}`);
+			event.add("mna:construct_plantable_grass", `${block}${type}`);
+		});
 	});
+	event.add("forge:sand", "accommodation_:acacia_lantern");
 	event.add("minecraft:farmland", ["#tfc:farmland"]);
 	event.add("mna:construct_plantable_farmland", "#minecraft:farmland");
 
@@ -39,23 +86,41 @@ export function setBlockTags(
 		"firmalife:insulated_tile_oven_bottom",
 		"firmalife:cured_stone_oven_bottom",
 		"firmalife:insulated_stone_oven_bottom",
+		"kaleidoscope_cookery:stove",
 	]);
-	event.add("firmalife:oven_insulation", ["firmalife:sealed_bricks"]);
-	event.add("tfc:forge_insulation", [
+
+	function addToInsulation(block: string) {
+		event.add("firmalife:oven_insulation", block);
+		event.add("tfc:forge_insulation", block);
+	}
+
+	[
+		"firmalife:sealed_bricks",
+		"#tfc:rock/bricks",
 		"tfc:charcoal_forge",
 		"tfc:charcoal_pile",
 		"minecraft:bricks",
 		"minecraft:brick_stairs",
 		"#chipped:stone",
 		"#chipped:cobblestone",
-	]);
+		"firmalife:cured_oven_bottom",
+		"firmalife:cured_rustic_oven_bottom",
+		"firmalife:cured_tile_oven_bottom",
+		"firmalife:cured_stone_oven_bottom",
+		"firmalife:insulated_oven_bottom",
+		"firmalife:insulated_rustic_oven_bottom",
+		"firmalife:insulated_tile_oven_bottom",
+		"firmalife:insulated_stone_oven_bottom",
+		"kaleidoscope_cookery:stove",
+		"#copycats:copycat",
+	].forEach(addToInsulation);
 
 	ItemCol.tfcStoneTypes.forEach((stone) => {
-		event.add("tfc:forge_insulation", [
-			`tfc:rock/cracked_bricks/${stone}_stairs`,
-			`tfc:rock/bricks/${stone}_stairs`,
-			`tfc:rock/smooth/${stone}_stairs`,
-		]);
+		addToInsulation(`tfc:rock/bricks/${stone}`);
+		addToInsulation(`tfc:rock/cracked_bricks/${stone}_stairs`);
+		addToInsulation(`tfc:rock/bricks/${stone}_stairs`);
+		addToInsulation(`tfc:rock/smooth/${stone}_stairs`);
+		addToInsulation(`tfc:rock/smooth/${stone}_slab`);
 	});
 
 	// TODO: hexerei:crow_harvestable check if really exists

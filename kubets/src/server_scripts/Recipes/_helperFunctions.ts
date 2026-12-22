@@ -3,10 +3,14 @@
 import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { RawCookedMeatPair } from "../Extras/CustomFoods";
 
+export function idfyItem(item: string) {
+	return item.replace(":", ".").replace("/", ".").replace("#", "tag_");
+}
+
 export function addCreateMixing(
 	recipesEvent: $RecipesEventJS,
 	output: any,
-	ingredients: any
+	ingredients: any,
 ) {
 	recipesEvent
 		.custom({
@@ -17,7 +21,7 @@ export function addCreateMixing(
 		.id(
 			output.item
 				? `setsu:create/mixing/${output.item.replace(":", ".").replace("/", ".")}`
-				: `setsu:create/mixing/${output.fluid.replace(":", ".").replace("/", ".")}`
+				: `setsu:create/mixing/${output.fluid.replace(":", ".").replace("/", ".")}`,
 		);
 }
 
@@ -27,7 +31,7 @@ export function tfcBucketRecipes(
 	count: number,
 	fluid: any,
 	amount: number,
-	input: any
+	input: any,
 ) {
 	recipesEvent.remove({ output: output });
 	let totalInput = [];
@@ -44,7 +48,7 @@ export function tfcBucketRecipes(
 							amount: i * amount,
 						},
 					},
-				].concat(totalInput)
+				].concat(totalInput),
 			)
 			.id(`setsu:firmalife/${output.replace(`:`, `/`)}_${i}_manual_only`);
 	}
@@ -61,7 +65,7 @@ export function tfcBucketRecipes(
 				amount: amount,
 			},
 			input,
-		]
+		],
 	);
 }
 
@@ -70,28 +74,28 @@ export function addDamageShaped(
 	recipesEvent: $RecipesEventJS,
 	output: KjsItemStack,
 	grid: [string] | [string, string] | [string, string, string],
-	ingredients: VanillaShapedKey
+	ingredients: VanillaShapedKey,
 ) {
 	recipesEvent.recipes.tfc
 		.damage_inputs_shaped_crafting(
-			recipesEvent.recipes.minecraft.crafting_shaped(output, grid, ingredients)
+			recipesEvent.recipes.minecraft.crafting_shaped(output, grid, ingredients),
 		)
 		.id(
-			`setsu:tfc/damage/${(output as string).replace(":", ".").replace("/", ".").replace(" ", "_")}`
+			`setsu:tfc/damage/${(output as string).replace(":", ".").replace("/", ".").replace(" ", "_")}`,
 		);
 }
 
 export function addDamageShapeless(
 	recipesEvent: $RecipesEventJS,
 	output: KjsItemStack,
-	ingredients: KjsItemOrItemTagStack | KjsItemOrItemTagStack[]
+	ingredients: KjsItemOrItemTagStack | KjsItemOrItemTagStack[],
 ) {
 	recipesEvent.recipes.tfc
 		.damage_inputs_shapeless_crafting(
-			recipesEvent.recipes.minecraft.crafting_shapeless(output, ingredients)
+			recipesEvent.recipes.minecraft.crafting_shapeless(output, ingredients),
 		)
 		.id(
-			`setsu:tfc/damage/${(output as string).replace(":", ".").replace("/", ".").replace(" ", "_")}/from/${ingredients[0].replace(":", ".").replace("/", ".").replace(" ", "_").replace("#", "_")}`
+			`setsu:tfc/damage/${(output as string).replace(":", ".").replace("/", ".").replace(" ", "_")}/from/${ingredients[0].replace(":", ".").replace("/", ".").replace(" ", "_").replace("#", "_")}`,
 		);
 }
 
@@ -99,7 +103,7 @@ export function newRawToCookedMeatRecipe(
 	recipesEvent: $RecipesEventJS,
 	meats: RawCookedMeatPair,
 	cookTemperature?: number,
-	destroyTemperature?: number
+	destroyTemperature?: number,
 ) {
 	if (!cookTemperature) cookTemperature = 200;
 	if (!destroyTemperature) destroyTemperature = 900;
@@ -107,11 +111,11 @@ export function newRawToCookedMeatRecipe(
 		.heating(meats.raw.id, cookTemperature)
 		.resultItem(meats.cooked.id)
 		.id(
-			`setsu:all/cooking/${(meats.cooked.id as string).substring((meats.cooked.id as string).indexOf(":") + 1)}`
+			`setsu:all/cooking/${(meats.cooked.id as string).substring((meats.cooked.id as string).indexOf(":") + 1)}`,
 		);
 	recipesEvent.recipes.tfc
 		.heating(meats.cooked.id, destroyTemperature)
 		.id(
-			`setsu:all/cooking/${(meats.cooked.id as string).substring((meats.cooked.id as string).indexOf(":") + 1)}_overdone`
+			`setsu:all/cooking/${(meats.cooked.id as string).substring((meats.cooked.id as string).indexOf(":") + 1)}_overdone`,
 		);
 }
