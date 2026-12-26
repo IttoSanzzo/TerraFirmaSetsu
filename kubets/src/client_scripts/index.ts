@@ -17,6 +17,7 @@ import {
 	setJeiMcwFurnitures,
 	setJeiMcwRoofs,
 	setJeiMinecraft,
+	setNamesMinecraft,
 	setJeiPotionMaster,
 	setJeiQuark,
 	setJeiSacksAndSuch,
@@ -31,6 +32,10 @@ import { setJeiArtisanal } from "./Mods/Artisanal";
 import { setJeiButchery } from "./Mods/Butchery";
 
 console.log("Starting Index.js Client Scripts!");
+
+ClientEvents.lang("en_us", (event) => {
+	setNamesMinecraft(event);
+});
 
 JEIEvents.hideItems((event) => {
 	// JEI Hides

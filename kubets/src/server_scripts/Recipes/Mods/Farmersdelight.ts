@@ -1,9 +1,9 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
+import { setNewTfcFood } from "../../Extras/_helperFunctions";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
 
-export function setRecipesFarmersDelight(event: $RecipesEventJS) {
+export function setRecipesFarmersDelight(event: any) {
 	event.remove({ id: "farmersdelight:stove" });
 	event.remove({ id: `farmersdelight:rice_bale` });
 	event.remove({ id: `farmersdelight:organic_compost_from_tree_bark` });
@@ -47,4 +47,16 @@ export function setRecipesFarmersDelight(event: $RecipesEventJS) {
 		"survivorsdelight:skillet/farmer",
 		"farmersdelight:skillet",
 	);
+}
+
+export function setCustomFoodsFarmersDelight(event: any) {
+	setNewTfcFood(event, {
+		id: "farmersdelight:pumpkin_slice",
+		foodData: {
+			saturation: 1,
+			water: 6,
+			hunger: 4,
+			fruit: 0.9,
+		},
+	});
 }

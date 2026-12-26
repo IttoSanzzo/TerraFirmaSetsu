@@ -1,9 +1,8 @@
 // priority: 1000
 
-import { $TFCDataEventJS } from "packages/com/notenoughmail/kubejs_tfc/event/$TFCDataEventJS";
 import { NewTfcDrink, NewTfcFood } from "./CustomFoods";
 
-export function setNewTfcFood(event: $TFCDataEventJS, newFood: NewTfcFood) {
+export function setNewTfcFood(event: any, newFood: NewTfcFood) {
 	event.foodItem(newFood.id as any, (data) => {
 		if (newFood.foodData) {
 			if (newFood.foodData.type) data.type(newFood.foodData.type);
@@ -22,23 +21,23 @@ export function setNewTfcFood(event: $TFCDataEventJS, newFood: NewTfcFood) {
 		}
 	});
 }
-export function setNewTfcDrink(event: $TFCDataEventJS, newDrink: NewTfcDrink) {
-	event.drinkable(newDrink.id as any, (data) => {
+export function setNewTfcDrink(event: any, newDrink: NewTfcDrink) {
+	event.drinkable(newDrink.id as any, (data: any) => {
 		if (newDrink.drinkData) {
 			if (newDrink.drinkData.thirst) data.thirst(newDrink.drinkData.thirst);
 			if (newDrink.drinkData.intoxication)
 				data.thirst(newDrink.drinkData.intoxication);
 			if (newDrink.drinkData.effects) {
 				newDrink.drinkData.effects.forEach((effectData) =>
-					data.effect(effectData.id, (effect) => {
+					data.effect(effectData.id, (effect: any) => {
 						if (effectData.amplifier) effect.amplifier(effectData.amplifier);
 						if (effectData.duration) effect.duration(effectData.duration);
 						if (effectData.chance) effect.chance(effectData.chance);
-					})
+					}),
 				);
 			}
 		}
-		data.food((food) => {
+		data.food((food: any) => {
 			if (newDrink.foodData) {
 				if (newDrink.foodData.type) food.type(newDrink.foodData.type);
 				if (newDrink.foodData.hunger) food.hunger(newDrink.foodData.hunger);

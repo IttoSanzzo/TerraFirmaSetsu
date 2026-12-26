@@ -1,6 +1,5 @@
 //priority: 200
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { setRecipeModifies } from "./Global/Modifies";
 import { setRecipeRemoves } from "./Global/Removes";
 import { setRecipesCreateAdditions } from "./Mods/CreateAddons/CreateAdditions";
@@ -58,8 +57,9 @@ import { setRecipesTfcSuperHammer } from "./Mods/TfcAddons/TfcSuperHammer";
 import { setRecipesRosia } from "./Mods/TfcAddons/Rosia";
 import { setRecipesMaidRestaurant } from "./Mods/MaidRestaurant";
 import { setRecipesEpicKnights } from "./Mods/EpicKnights";
+import { setRecipesXtraArrows } from "./Mods/XtraArrows";
 
-export function setRecipes(event: $RecipesEventJS) {
+export function setRecipes(event: any) {
 	console.log("Setsu Recipes Start!");
 
 	// Globals
@@ -114,6 +114,7 @@ export function setRecipes(event: $RecipesEventJS) {
 	setRecipesMaidRestaurant(event);
 	setRecipesEpicKnights(event);
 	setRecipesRosia(event);
+	setRecipesXtraArrows(event);
 
 	// TFC Addons
 	setRecipesFirmalife(event);

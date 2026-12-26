@@ -1,8 +1,10 @@
 //priority: 10
 
-import { $HideJEIEventJS } from "packages/dev/latvian/mods/kubejs/integration/forge/jei/$HideJEIEventJS";
+export function setNamesMinecraft(event: any) {
+	event.renameItem("minecraft:arrow", "Flint Arrow");
+}
 
-export const setJeiMinecraft = (event: $HideJEIEventJS<any>) => {
+export const setJeiMinecraft = (event: any) => {
 	event.hide("minecraft:iron_ingot");
 	event.hide("minecraft:copper_ingot");
 	event.hide("minecraft:gold_ingot");

@@ -1,13 +1,10 @@
 // priority: 498
 
-import { TagEventProbe } from "packages/moe/wolfgirl/probejs/generated/TagEventProbe";
 import { ItemCol } from "../HelpCollections/ItemCollections";
 import { butcherMeatDict } from "../Extras/Mods/ButcheryFoodData";
 import { allEternalIngredients } from "../Recipes/Mods/CreateUnbreakable";
 
-export function setItemTags(
-	event: TagEventProbe<Special.ItemTag, Special.Item>
-) {
+export function setItemTags(event: any) {
 	console.log("Setsu Tag Item Start!");
 
 	// event.add("setsu:eternalizable", CompleteItemCollections.damageable);
@@ -96,11 +93,11 @@ export function setItemTags(
 	event.add("setsu:eternal_ingredient", allEternalIngredients);
 	event.add(
 		"setsu:eternal_item_ingredient",
-		allEternalIngredients.filter((entry) => entry[0] != "#")
+		allEternalIngredients.filter((entry) => entry[0] != "#"),
 	);
 	event.add(
 		"setsu:eternal_tag_ingredient",
-		allEternalIngredients.filter((entry) => entry[0] == "#")
+		allEternalIngredients.filter((entry) => entry[0] == "#"),
 	);
 
 	// Ores //////////////////////////////////////////////
@@ -169,6 +166,10 @@ export function setItemTags(
 	]);
 
 	event.add("supplementaries:cookies", "#tfc:bowls");
+
+	event.add("tfc:glass_bottles", "minecraft:glass_bottle");
+	event.add("forge:glass/bottle", "#tfc:glass_bottles");
+	event.add("forge:bottle", "#tfc:glass_bottles");
 
 	event.add("mna:improvised_manaweave_wand_shafts", "tfc:torch");
 	event.add("mna:pedestal_bright_light_items", "tfc:torch");
@@ -420,6 +421,9 @@ export function setItemTags(
 
 	event.add("forge:seeds", "#tfc:seeds");
 
+	event.remove("tfc:foods/vegetables", "farmersdelight:pumpkin_slice");
+	event.add("tfc:foods/fruits", "farmersdelight:pumpkin_slice");
+
 	// Flower & Dye ////////////////////////////////////////
 	event.add("forge:poppies", ["minecraft:poppy", "tfc:plant/poppy"]);
 	event.add("forge:dandelions", ["minecraft:dandelion", "tfc:plant/dandelion"]);
@@ -540,32 +544,32 @@ export function setItemTags(
 		tfc.forEach((tfcWood) => {
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_lumber`,
-				`tfc:wood/lumber/${tfcWood}`
+				`tfc:wood/lumber/${tfcWood}`,
 			);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_planks`,
-				`tfc:wood/planks/${tfcWood}`
+				`tfc:wood/planks/${tfcWood}`,
 			);
 			event.add(`setsu:tfc/vanilla_${vanilla}_log`, `tfc:wood/log/${tfcWood}`);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_stripped_log`,
-				`tfc:wood/stripped_log/${tfcWood}`
+				`tfc:wood/stripped_log/${tfcWood}`,
 			);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_stripped_wood`,
-				`tfc:wood/stripped_wood/${tfcWood}`
+				`tfc:wood/stripped_wood/${tfcWood}`,
 			);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_slab`,
-				`tfc:wood/planks/${tfcWood}_slab`
+				`tfc:wood/planks/${tfcWood}_slab`,
 			);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_door`,
-				`tfc:wood/planks/${tfcWood}_door`
+				`tfc:wood/planks/${tfcWood}_door`,
 			);
 			event.add(
 				`setsu:tfc/vanilla_${vanilla}_trapdoor`,
-				`tfc:wood/planks/${tfcWood}_trapdoor`
+				`tfc:wood/planks/${tfcWood}_trapdoor`,
 			);
 		});
 	}
@@ -688,6 +692,73 @@ export function setItemTags(
 
 	event.remove("hexerei:tallow_meltable", "minecraft:honeycomb");
 	event.add("hexerei:tallow_meltable", "firmalife:beeswax");
+
+	// Archery Mods ////////////////////////////////////////
+
+	event.add("forge:arrow_shaft", [
+		"#forge:rods/wooden",
+		"tfc_items:arrow_shaft",
+	]);
+
+	event.add("forge:arrow_fletch", [
+		"minecraft:paper",
+		"minecraft:feather",
+		"tfc_items:arrow_fletch",
+	]);
+
+	event.add("setsu:arrow", [
+		"minecraft:arrow",
+		"minecraft:spectral_arrow",
+		"apotheosis:obsidian_arrow",
+		"apotheosis:broadhead_arrow",
+		"apotheosis:explosive_arrow",
+		"apotheosis:iron_mining_arrow",
+		"apotheosis:diamond_mining_arrow",
+		"iceandfire:dragonbone_arrow",
+		"iceandfire:stymphalian_arrow",
+		"iceandfire:amphithere_arrow",
+		"iceandfire:sea_serpent_arrow",
+		"iceandfire:hydra_arrow",
+		"xtraarrows:netherite_arrow",
+		"xtraarrows:diamond_arrow",
+		"xtraarrows:golden_arrow",
+		"xtraarrows:iron_arrow",
+	]);
+
+	[
+		"padded",
+		"breeding",
+		"cupids",
+		"apple",
+		"golden_apple",
+		"notch_apple",
+		"extinguishing",
+		"incendiary",
+		"leashing",
+	].forEach((type) => event.add("setsu:arrow", `xtraarrows:${type}_arrow`));
+
+	[
+		"atlantean",
+		"ender",
+		"explosive",
+		"slime",
+		"lightning",
+		"vexing",
+		"tracking",
+		"torch",
+		"redstone_torch",
+		"soul_torch",
+		"freezing",
+		"life_steal",
+		"gravity",
+		"lantern",
+		"soul_lantern",
+		"magnetic",
+	].forEach((type) =>
+		["flint", "iron", "golden", "diamond", "netherite"].forEach((material) =>
+			event.add("setsu:arrow", `xtraarrows:${material}_${type}_arrow`),
+		),
+	);
 
 	// Butchery ////////////////////////////////////////////
 

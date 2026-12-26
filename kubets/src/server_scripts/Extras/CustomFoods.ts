@@ -1,8 +1,8 @@
 // priority: 199
 
-import { $TFCDataEventJS } from "packages/com/notenoughmail/kubejs_tfc/event/$TFCDataEventJS";
 import { setCustomFoodsButchery } from "./Mods/ButcheryFoodData";
 import { NumberRange } from "../../types/NumberRange";
+import { setCustomFoodsFarmersDelight } from "../Recipes/Mods/FarmersDelight";
 
 export type TfcFoodEffect = {
 	id: OmniString;
@@ -38,6 +38,7 @@ export type NewTfcDrink = {
 };
 export type RawCookedMeatPair = { raw: NewTfcFood; cooked: NewTfcFood };
 
-export function setCustomFoods(event: $TFCDataEventJS) {
+export function setCustomFoods(event: any) {
 	setCustomFoodsButchery(event);
+	setCustomFoodsFarmersDelight(event);
 }

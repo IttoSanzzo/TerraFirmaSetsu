@@ -7,4 +7,8 @@ StartupEvents.registry("item", (event) => {
 	// event.create("metal/ingot/high_carbon_purple_steel");
 	// event.create("metal/ingot/purple_steel");
 	// event.create("metal/double_ingot/purple_steel");
+	event
+		.create("metal/nugget/black_steel")
+		.displayName("Black Steel Nugget")
+		.maxStackSize(64);
 });

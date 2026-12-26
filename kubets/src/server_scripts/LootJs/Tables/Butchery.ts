@@ -1,8 +1,10 @@
 //priority: 299
 
-import { $LootModificationEventJS } from "packages/com/almostreliable/lootjs/kube/$LootModificationEventJS";
+export function setLootButchery(event: any) {
+	event
+		.addLootTableModifier("minecraft:player")
+		.removeLoot("butchery:playercorpse");
 
-export function setLootButchery(event: $LootModificationEventJS) {
 	event
 		.addLootTableModifier(`minecraft:entities/ender_dragon` as any)
 		.addLoot("butchery:ender_dragon_carcass");
@@ -103,7 +105,7 @@ export function setLootButchery(event: $LootModificationEventJS) {
 	addCatCarcass("butchery:siamese_cat_carcass", "minecraft:siamese");
 	addCatCarcass(
 		"butchery:british_shorthair_cat_carcass",
-		"minecraft:british_shorthair"
+		"minecraft:british_shorthair",
 	);
 	addCatCarcass("butchery:calico_cat_carcass", "minecraft:calico");
 	addCatCarcass("butchery:persian_cat_carcass", "minecraft:persian");

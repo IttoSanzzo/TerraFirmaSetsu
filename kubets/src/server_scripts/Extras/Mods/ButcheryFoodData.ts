@@ -1,6 +1,5 @@
 // priority: 200
 
-import { $TFCDataEventJS } from "packages/com/notenoughmail/kubejs_tfc/event/$TFCDataEventJS";
 import { NewTfcFood, RawCookedMeatPair } from "../CustomFoods";
 import { setNewTfcDrink, setNewTfcFood } from "../_helperFunctions";
 
@@ -1470,7 +1469,7 @@ allButcheryMeats.forEach((meat) => {
 	});
 });
 
-export function setCustomFoodsButchery(event: $TFCDataEventJS) {
+export function setCustomFoodsButchery(event: any) {
 	setNewTfcDrink(event, {
 		id: "butchery:blood",
 		drinkData: {
@@ -1489,7 +1488,7 @@ export function setCustomFoodsButchery(event: $TFCDataEventJS) {
 	});
 }
 
-export function setCustomHeatsButchery(event: $TFCDataEventJS) {
+export function setCustomHeatsButchery(event: any) {
 	allButcheryMeats.forEach((meat) => {
 		event.itemHeat(meat.id as any, 1.0, null, null);
 	});

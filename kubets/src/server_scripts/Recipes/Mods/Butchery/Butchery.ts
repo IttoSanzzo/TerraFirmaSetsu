@@ -1,11 +1,10 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { doButcherySkins } from "./ButcherySkins";
 import { doButcheryFoods } from "./ButcheryFoods";
 import { ItemCol } from "../../../HelpCollections/ItemCollections";
 
-export function setRecipesButchery(event: $RecipesEventJS) {
+export function setRecipesButchery(event: any) {
 	// --- Smiths
 	function simpleSmith(
 		output: string,

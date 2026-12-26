@@ -1,10 +1,9 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
 import { addDamageShapeless, tfcBucketRecipes } from "../_helperFunctions";
 
-export function setRecipesTerraFirmaCraft(event: $RecipesEventJS) {
+export function setRecipesTerraFirmaCraft(event: any) {
 	event.remove({ id: "minecraft:cauldron" });
 	event.remove({ id: "minecraft:leather" });
 
@@ -316,4 +315,8 @@ export function setRecipesTerraFirmaCraft(event: $RecipesEventJS) {
 		duration: 8000,
 		id: "tannin_from_barks",
 	});
+
+	event
+		.shapeless("minecraft:glass_bottle", ["#forge:glass/bottle"])
+		.id("setsu:minecraft/glass_bottle");
 }

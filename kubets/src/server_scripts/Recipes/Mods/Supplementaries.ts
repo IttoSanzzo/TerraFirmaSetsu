@@ -1,9 +1,8 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
 
-export function setRecipesSupplementaries(event: $RecipesEventJS) {
+export function setRecipesSupplementaries(event: any) {
 	// Remove Pancake & Candy
 	event.remove({ output: "farmersdelight:pancake" });
 	event.remove({ output: "farmersdelight:candy" });
@@ -13,12 +12,12 @@ export function setRecipesSupplementaries(event: $RecipesEventJS) {
 	event.replaceInput(
 		{ mod: "supplementaries" },
 		"supplementaries:flax",
-		"tfc:straw"
+		"tfc:straw",
 	);
 	event.replaceOutput(
 		{ mod: "supplementaries" },
 		"supplementaries:flax",
-		"tfc:straw"
+		"tfc:straw",
 	);
 	event.remove({ id: "farmersdelight:rope" });
 	event.remove({ id: "supplementaries:flax_block" });
@@ -52,19 +51,19 @@ export function setRecipesSupplementaries(event: $RecipesEventJS) {
 	event.replaceInput(
 		{ mod: "supplementaries" },
 		"supplementaries:ash",
-		"tfc:powder/wood_ash"
+		"tfc:powder/wood_ash",
 	);
 
 	event.replaceInput(
 		{ id: "supplementaries:blackboard" },
 		"minecraft:blackstone",
-		"thermal:charcoal_block"
+		"thermal:charcoal_block",
 	);
 
 	event.replaceInput(
 		{ mod: "supplementaries" },
 		"minecraft:rabbit_hide",
-		"minecraft:leather"
+		"minecraft:leather",
 	);
 
 	event.replaceInput(
@@ -72,32 +71,32 @@ export function setRecipesSupplementaries(event: $RecipesEventJS) {
 		"minecraft:water_bucket",
 		Item.of(
 			"tfc:wooden_bucket",
-			'{fluid:{Amount:1000,FluidName:"minecraft:water"}}'
-		)
+			'{fluid:{Amount:1000,FluidName:"minecraft:water"}}',
+		),
 	);
 
 	event.replaceInput(
 		{ id: "supplementaries:soap" },
 		"minecraft:porkchop",
-		"hexerei:animal_fat"
+		"hexerei:animal_fat",
 	);
 
 	event.replaceInput(
 		{ id: "supplementaries:cage" },
 		"tfc:metal/ingot/wrought_iron",
-		"tfc:metal/ingot/steel"
+		"tfc:metal/ingot/steel",
 	);
 
 	event.replaceInput(
 		{ id: "supplementaries:awnings/awning" },
 		"tfc:straw",
-		"farmersdelight:canvas"
+		"farmersdelight:canvas",
 	);
 
 	event.replaceInput(
 		{ id: "supplementaries:doormat_2" },
 		"tfc:straw",
-		"farmersdelight:canvas"
+		"farmersdelight:canvas",
 	);
 
 	event.remove({ id: "supplementaries:daub" });
@@ -137,11 +136,15 @@ export function setRecipesSupplementaries(event: $RecipesEventJS) {
 		.id("setsu:supplementaries/ash_brick");
 
 	event
-		.shaped("supplementaries:antique_ink", ["T", "B", "J"], {
-			T: "#minecraft:wooden_buttons",
-			J: "tfc:empty_jar",
-			B: "#forge:dyes/black",
-		})
+		.shapeless("minecraft:ink_sac", ["#forge:dyes/black"])
+		.id("setsu:minecraft/ink_sac");
+
+	event.remove({ id: "firmasupps:crafting/misc/antique_ink" });
+	event
+		.shapeless("supplementaries:antique_ink", [
+			"minecraft:ink_sac",
+			"#tfc:glass_bottles",
+		])
 		.id("setsu:supplementaries/antique_ink");
 
 	event

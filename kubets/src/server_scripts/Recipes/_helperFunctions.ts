@@ -1,14 +1,17 @@
 // priority: 1000
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { RawCookedMeatPair } from "../Extras/CustomFoods";
 
 export function idfyItem(item: string) {
-	return item.replace(":", ".").replace("/", ".").replace("#", "tag_");
+	return item
+		.replace(":", ".")
+		.replace("/", ".")
+		.replace("#", "tag_")
+		.replace(" ", "-");
 }
 
 export function addCreateMixing(
-	recipesEvent: $RecipesEventJS,
+	recipesEvent: any,
 	output: any,
 	ingredients: any,
 ) {
@@ -26,7 +29,7 @@ export function addCreateMixing(
 }
 
 export function tfcBucketRecipes(
-	recipesEvent: $RecipesEventJS,
+	recipesEvent: any,
 	output: any,
 	count: number,
 	fluid: any,
@@ -71,7 +74,7 @@ export function tfcBucketRecipes(
 
 type VanillaShapedKey = Record<string, KjsItemOrItemTag>;
 export function addDamageShaped(
-	recipesEvent: $RecipesEventJS,
+	recipesEvent: any,
 	output: KjsItemStack,
 	grid: [string] | [string, string] | [string, string, string],
 	ingredients: VanillaShapedKey,
@@ -86,7 +89,7 @@ export function addDamageShaped(
 }
 
 export function addDamageShapeless(
-	recipesEvent: $RecipesEventJS,
+	recipesEvent: any,
 	output: KjsItemStack,
 	ingredients: KjsItemOrItemTagStack | KjsItemOrItemTagStack[],
 ) {
@@ -95,12 +98,12 @@ export function addDamageShapeless(
 			recipesEvent.recipes.minecraft.crafting_shapeless(output, ingredients),
 		)
 		.id(
-			`setsu:tfc/damage/${(output as string).replace(":", ".").replace("/", ".").replace(" ", "_")}/from/${ingredients[0].replace(":", ".").replace("/", ".").replace(" ", "_").replace("#", "_")}`,
+			`setsu:tfc/damage/${idfyItem(output as string)}/from/${idfyItem(ingredients[0])}`,
 		);
 }
 
 export function newRawToCookedMeatRecipe(
-	recipesEvent: $RecipesEventJS,
+	recipesEvent: any,
 	meats: RawCookedMeatPair,
 	cookTemperature?: number,
 	destroyTemperature?: number,
@@ -119,3 +122,6 @@ export function newRawToCookedMeatRecipe(
 			`setsu:all/cooking/${(meats.cooked.id as string).substring((meats.cooked.id as string).indexOf(":") + 1)}_overdone`,
 		);
 }
+
+export const inputFromString = (input: string) =>
+	input[0] == "#" ? { tag: input.slice(1) } : { item: input };

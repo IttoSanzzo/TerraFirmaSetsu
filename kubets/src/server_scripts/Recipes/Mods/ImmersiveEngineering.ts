@@ -1,10 +1,9 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
-import { idfyItem } from "../_helperFunctions";
+import { idfyItem, inputFromString } from "../_helperFunctions";
 
-function setClocheRecipes(event: $RecipesEventJS) {
+function setClocheRecipes(event: any) {
 	event.remove({ mod: "tfc_ie_addon", type: "immersiveengineering:cloche" });
 	function addClocheRecipe(
 		output: Special.Item | OmniString,
@@ -260,7 +259,7 @@ function setClocheRecipes(event: $RecipesEventJS) {
 	);
 }
 
-export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
+export function setRecipesImmersiveEngineering(event: any) {
 	setClocheRecipes(event);
 
 	const addMetalPress = (
@@ -289,9 +288,6 @@ export function setRecipesImmersiveEngineering(event: $RecipesEventJS) {
 				`setsu:immersiveengineering/metalpress/${idfyItem(ingredient)}/to/${idfyItem(output)}`,
 			);
 	};
-
-	const inputFromString = (input: string) =>
-		input[0] == "#" ? { tag: input.slice(1) } : { item: input };
 
 	const addArcFurnace = (
 		output: Special.Item | OmniString,

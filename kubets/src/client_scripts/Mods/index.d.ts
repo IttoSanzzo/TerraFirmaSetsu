@@ -13,7 +13,7 @@ export { setJeiIceAndFire } from "./IceAndFire";
 export { setJeiImmersiveEngineering } from "./ImmersiveEngineering";
 export { setJeiMcwFurnitures } from "./McwFurnitures";
 export { setJeiMcwRoofs } from "./McwRoofs";
-export { setJeiMinecraft } from "./Minecraft";
+export { setJeiMinecraft, setNamesMinecraft } from "./Minecraft";
 export { setJeiPotionMaster } from "./PotionMaster";
 export { setJeiQuark } from "./Quark";
 export { setJeiSacksAndSuch } from "./SacksAndSuch";

@@ -1,14 +1,13 @@
 // priority: 198
 
-import { $RecipesEventJS } from "packages/dev/latvian/mods/kubejs/recipe/$RecipesEventJS";
 import { ItemCol } from "../../HelpCollections/ItemCollections";
 import { addCreateMixing } from "../_helperFunctions";
 
-export function setRecipesCreate(event: $RecipesEventJS) {
+export function setRecipesCreate(event: any) {
 	function createAddCutting(
 		output: Special.Item | OmniString,
 		count: number,
-		ingredient: Special.Item | OmniString
+		ingredient: Special.Item | OmniString,
 	) {
 		event
 			.custom({
@@ -27,12 +26,12 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				],
 			})
 			.id(
-				`setsu:create/cutting/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`
+				`setsu:create/cutting/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
 			);
 	}
 	function createAddPressing(
 		output: Special.Item | OmniString,
-		ingredient: Special.Item | OmniString
+		ingredient: Special.Item | OmniString,
 	) {
 		event
 			.custom({
@@ -49,13 +48,13 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				],
 			})
 			.id(
-				`setsu:create/pressing/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`
+				`setsu:create/pressing/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
 			);
 	}
 	function createAddCompacting(
 		output: Special.Item | OmniString,
 		ingredient: Special.Item | OmniString,
-		ingredientCount?: number
+		ingredientCount?: number,
 	) {
 		if (!ingredientCount) ingredientCount = 1;
 		const ingredients = Array(ingredientCount).fill({ item: ingredient });
@@ -70,13 +69,13 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				ingredients: ingredients,
 			})
 			.id(
-				`setsu:create/compacting/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`
+				`setsu:create/compacting/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
 			);
 	}
 	function createAddRolling(
 		output: Special.Item | OmniString,
 		count: number,
-		ingredient: Special.Item | OmniString
+		ingredient: Special.Item | OmniString,
 	) {
 		event
 			.custom({
@@ -94,7 +93,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				],
 			})
 			.id(
-				`setsu:create/rolling/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`
+				`setsu:create/rolling/${ingredient.replace(":", ".").replace("/", ".")}/to/${output.replace(":", ".").replace("/", ".")}`,
 			);
 	}
 
@@ -146,7 +145,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 		createAddCompacting(
 			`tfc:wood/lumber/${wood}`,
 			`tfc_debark:${wood}_bark_powder`,
-			3
+			3,
 		);
 	});
 
@@ -176,18 +175,18 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 		createAddRolling(
 			`tfc:metal/rod/${rodMetal}`,
 			1,
-			`tfc:metal/ingot/${rodMetal}`
+			`tfc:metal/ingot/${rodMetal}`,
 		);
 	}
 	createAddRolling(
 		`firmalife:metal/rod/chromium`,
 		1,
-		`firmalife:metal/ingot/chromium`
+		`firmalife:metal/ingot/chromium`,
 	);
 	createAddRolling(
 		`firmalife:metal/rod/stainless_steel`,
 		1,
-		`firmalife:metal/ingot/stainless_steel`
+		`firmalife:metal/ingot/stainless_steel`,
 	);
 	ItemCol.tfcStoneTypes.forEach((stone) => {
 		event.custom({
@@ -255,7 +254,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 	event.replaceInput(
 		{ id: "create:milling/gravel" },
 		"minecraft:gravel",
-		"#forge:gravel"
+		"#forge:gravel",
 	);
 
 	ItemCol.tfcStoneTypes.forEach((rockType) => {
@@ -271,17 +270,17 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 	event.replaceInput(
 		{ id: "create:crafting/schematics/schematicannon" },
 		"minecraft:iron_block",
-		"tfc:metal/double_ingot/wrought_iron"
+		"tfc:metal/double_ingot/wrought_iron",
 	);
 	event.replaceInput(
 		{ id: "create:crafting/kinetics/large_water_wheel" },
 		"#minecraft:planks",
-		"#forge:treated_lumber"
+		"#forge:treated_lumber",
 	);
 	event.replaceInput(
 		{ id: "create:crafting/appliances/clipboard" },
 		"#minecraft:planks",
-		"#tfc:lumber"
+		"#tfc:lumber",
 	);
 
 	event.remove({ id: "create:crafting/kinetics/elevator_pulley" });
@@ -326,7 +325,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 	event.replaceInput(
 		{ id: "create:haunting/soul_lantern" },
 		"minecraft:lantern",
-		"#tfc:lamps"
+		"#tfc:lamps",
 	);
 
 	event.remove({ id: "create:crafting/kinetics/shaft" });
@@ -364,7 +363,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				fluid: "minecraft:lava",
 				amount: 100,
 			},
-		]
+		],
 	);
 	addCreateMixing(
 		event,
@@ -401,7 +400,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				fluid: "minecraft:water",
 				amount: 200,
 			},
-		]
+		],
 	);
 	addCreateMixing(
 		event,
@@ -417,7 +416,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 				fluid: "minecraft:water",
 				amount: 500,
 			},
-		]
+		],
 	);
 
 	event.remove({ id: "minecraft:chain" });
@@ -467,7 +466,7 @@ export function setRecipesCreate(event: $RecipesEventJS) {
 		event.replaceInput(
 			{ id: `create:crafting/logistics/${dye}_postbox` },
 			"minecraft:barrel",
-			"#tfcbarrels:barrels"
+			"#tfcbarrels:barrels",
 		);
 		event.remove({ id: `create:crafting/logistics/${dye}_table_cloth` });
 		event
